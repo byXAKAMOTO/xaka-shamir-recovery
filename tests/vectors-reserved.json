@@ -1,0 +1,64 @@
+{
+  "description": "Vector of the reserved field of version 1: a Sol whose 32 reserved bytes are not zero, its three sheets (2 of 3) and what the tool must give. The tool never stops because of that field: it gives the account, with its two addresses, and adds the notice. The inputs are fixed instead of random: each one is SHA-256('XAKA Shamir recovery, the vector of the reserved field: ' || its name), cut to its length - the coefficients, four of them in a row -, and the reserved bytes are 00 01 02 ... 1f. SHA-256 and HMAC come from hashlib; Argon2id and AES, from OpenSSL.",
+  "checked_against_the_card": [
+    "demo-shares.txt: the card's 3 shares, remade byte for byte (330 bytes); the stretched password, the block, the MAC, the private key and the address, equal",
+    "demo-shares-hd.txt: the card's 3 shares, remade byte for byte (330 bytes); the stretched password, the block, the MAC, the xprv, the xpub and the first address, equal"
+  ],
+  "vectors": [
+    {
+      "name": "sol-reserved-2of3",
+      "inputs": {
+        "y_of_the_key": "even, as the card keeps it",
+        "version": 1,
+        "n": 2,
+        "m": 3,
+        "d": "b93753105338863c0d59654d25231fec55c54e543285afa61ab58fe6565adef8",
+        "flags": "00",
+        "tail_32": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "address": "bc1pvfklek3thlzr06825fwevg75t98est82whuskxauw36yduws00jqdepx80",
+        "password": "BCDE FGHI JKLM NOPQ RSTU",
+        "argon2id": "100304",
+        "salt_16": "2204a81d74a39af898d852bb19fdfb12",
+        "set_id_4": "305eec1f",
+        "coefficients_97": {
+          "x^1": "6e26fdeab1913f1089daf130c384d7dbe9b1b15ace07d05c60ed7a60799cc14ecba9fc9997a8f8a2fa39c7107ca64eaa1230d4dbd12dac0327f0fb71c4c7c99e39c4f7a7a5b1096d8e7ce23f0cb204c5940576e7ed8cf5993b6b7e5cb198b7b996"
+        }
+      },
+      "intermediates": {
+        "argon2id_salt = SHA256('XAKA-shamir-v1' || address)": "5ceea10db096d31ce2c451821ab7e83b42bbcc92cacd480eb559922d880ec26c",
+        "stretched_password_32": "44f3feaff6a2d8ff4ce6a8d2e558ee336d4bffde23a8c1bea6fea1bbfb07321f",
+        "nonce_16 = SHA256(0x33 || salt || stretched)[0..16]": "7f285e29d5867ec55113f9a004f02764",
+        "k_enc_16 = SHA256(0x31 || salt || stretched)[0..16]": "67e8cf66b1159f1f80f9f3629417fc55",
+        "k_mac_32 = SHA256(0x32 || salt || stretched)": "de272fec834bbf614f34938654a3a06eb34d029c234850818f4015e00e383d53",
+        "plaintext_65 = d || flags || tail": "b93753105338863c0d59654d25231fec55c54e543285afa61ab58fe6565adef800000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+        "ciphertext_65": "95e544d130d2382d734712d5faf581e348e4c34152c199811852e849b1dda8f954491f0c9244ad0ba9162da556ba21405f77d654a83859a46436db229c26deddee",
+        "mac_16": "6539fb5af5dd4533abc98f4454190a7f",
+        "block_97 = salt || ciphertext || mac": "2204a81d74a39af898d852bb19fdfb1295e544d130d2382d734712d5faf581e348e4c34152c199811852e849b1dda8f954491f0c9244ad0ba9162da556ba21405f77d654a83859a46436db229c26deddee6539fb5af5dd4533abc98f4454190a7f"
+      },
+      "shares": [
+        {
+          "index": 1,
+          "hex_110": "010203305eec1f014c2255f7c532a5e81102a38bda792cc97c54f58bfed5e87113aa68b5836940ad834d3fd8c5696123e26b2f59cd7be6534679cbd7436901088ee6d6d4927de8de66b321f30d8950c9ea4a391d9094da187a604f1cb77928dc08c0b7d3f5ccaeb3e91003049082",
+          "base32_176": "AEBAGMC65QPQCTBCKX34KMVF5AIQFI4L3J4SZSL4KT2YX7WV5BYRHKTIWWBWSQFNQNGT7WGFNFQSHYTLF5M4267GKNDHTS6XINUQCCEO43LNJET55DPGNMZB6MGYSUGJ5JFDSHMQSTNBQ6TAJ4OLO6JI3QEMBN6T6XGK5M7JCABQJEEC"
+        },
+        {
+          "index": 2,
+          "hex_110": "010203305eec1f02fe4849d20d9ae4d89177abdb84ee4ebf5c9c3d65b7dc8395b386e61508d6187fc5ad2068678a72def7207d69498a34b67029aca12b1eee0de7edc047c52fa8672de42301f9414b7e63ce045c8459d64cdd6fd52e9bf62c6c457d35373d7f6c6348100304ca3d",
+          "base32_176": "AEBAGMC65QPQF7SIJHJA3GXE3CIXPK63QTXE5P24TQ6WLN64QOK3HBXGCUENMGD7YWWSA2DHRJZN55ZAPVUUTCRUWZYCTLFBFMPO4DPH5XAEPRJPVBTS3ZBDAH4UCS36MPHAIXEELHLEZXLP2UXJX5RMNRCX2NJXHV7WYY2ICABQJSR5"
+        },
+        {
+          "index": 3,
+          "hex_110": "010203305eec1f03906eb438bc0bdbc818ad5aeb476a9964b52d8c3f79db53c9d36b9c75714ad9310e04dcf1f0228a7c0d19ba79352c7a1c6219787afa33420ec01d3b3601e861f91420d4a65cf04213edb2e66388ebd289496aa3c9767ad9f57e164b6b8ce7dbdade100304a66d",
+          "base32_176": "AEBAGMC65QPQHEDOWQ4LYC63ZAMK2WXLI5VJSZFVFWGD66O3KPE5G244OVYUVWJRBYCNZ4PQEKFHYDIZXJ4TKLD2DRRBS6D27IZUEDWADU5TMAPIMH4RIIGUUZOPAQQT5WZOMY4I5PJISSLKUPEXM6WZ6V7BMS3LRTT5XWW6CABQJJTN"
+        }
+      ],
+      "result": {
+        "address": "bc1pvfklek3thlzr06825fwevg75t98est82whuskxauw36yduws00jqdepx80",
+        "bc1q": "bc1q4qt6evjla4k0py9e67n0l8g9cpxxndvn3596k0",
+        "descriptor": "tr(L3RkGUzuiebKxVZkyE1CkMKAGWMg6CinRo4a79jscmePdr9raHxi)#e0s2z3vn",
+        "bc1q_descriptor": "wpkh(L3RkGUzuiebKxVZkyE1CkMKAGWMg6CinRo4a79jscmePdr9raHxi)#cnucau93",
+        "notice": "These sheets carry data this version does not use. If any money is missing, write to XAKAMOTO."
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# LF in the repository. Without this, working on Windows the tree ends up mixing line
+# endings, even if each commit on its own looks right.
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+# The recovery page is published byte for byte and its SHA-256 is what people check: LF in the
+# repository AND in every working copy, whatever core.autocrlf says, so the hash is the same for all.
+*.html text eol=lf
+# Third-party files, exactly as their packages ship them: no conversion of any kind, so their
+# hashes keep matching the ones in vendor/SOURCES.md.
+vendor/** -text

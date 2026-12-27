@@ -1,0 +1,16 @@
+# The recovery itself needs NOTHING from this file. recover.py is one self-contained
+# file that runs on a bare Python 3.7+ with only the standard library, and that is a
+# deliberate property: a recovery tool that needs a package index to work is not a
+# recovery tool.
+#
+# Install this ONLY if your backup phrase is words you wrote down, rather than 64 hex
+# characters. Argon2id is what turns those words into the 32 bytes the format needs.
+#
+#     pip install -r requirements.txt
+#
+# Going air-gapped? Fetch it while you still have a network:
+#     pip download -r requirements.txt -d ./wheels
+# then, on the offline machine:
+#     pip install --no-index --find-links ./wheels argon2-cffi
+
+argon2-cffi>=21.1.0

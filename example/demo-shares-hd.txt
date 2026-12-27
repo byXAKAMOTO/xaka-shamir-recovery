@@ -1,0 +1,23 @@
+# A DEMONSTRATION HD ACCOUNT. Use this file to prove your setup works before you touch
+# your own account.
+#
+# These are three real shares of a real 2-of-3 split, produced by a real XAKA
+# card (NXP J3R180) on a development bench, of the ACCOUNT of an HD wallet - share
+# version 2 -, with the SAME Argon2id profile a production sheet carries:
+# [16][3][4] = 64 MiB, t=3, p=4.
+#
+# The account behind them is BURNED. Its extended private key is published in this
+# repository, so anyone in the world can spend from every address of it.
+# NEVER SEND FUNDS TO ANY ADDRESS OF THIS ACCOUNT.
+#
+# Shamir fragments password:  XAKAMOTO DEMO HD ACCOUNT DO NOT FUND
+# Address:        bc1p9c4ja6ty69z9caj5j9vy4gx7ery8r7m68l82j7ytd2kdvcz6fm3q0l45u6
+#   The account's first receive address, m/86'/0'/0'/0/0: the one the sheets of an
+#   HD account print, and the one that salts the password.
+#
+# Any TWO of the three shares below are enough. That is what "2 of 3" means.
+# Blank lines and lines starting with # are ignored.
+
+02020322969ABB01FB024E5BEBDA1901FC193787565F1E7B2045B2FF3A3622FBBA8CCBD64FA9AAA26F2B57B6931C8BD2E929C10E3FBC29265FB187639EEE61544D9333046D54769573337499E9A7F243CF96B37D2D67E676771E630E30CCE75EA0A51A717647371951100304E2D5
+02020322969ABB0245FF63E493DEB975445CDFBD60DC296E88ABBE8D8CF98D329F6FB0E3B81B69342433D726B11DB5ECA036162E70A1EC9B3F0A9F60E6080BFB7F54E9D284E8CAD7D4832ECA93E8F4697DFD61EBB1B58D2BF767AB8C0C9C53D87A33C12629106380CD1003046DED
+02020322969ABB032F5D7878BB2BD9592C9687AB7254CD9419F1BAA317BCE87575C799F01C7528461D3B5E56AFEB560F6ECA5BC7BCAAAFF01F639761CEA32D9E98E056692A7557E9401A18FB4C24F686132D2F99C5FB5DE97EB91AF218AC3F53C54188E21CD4A6F7B9100304605E

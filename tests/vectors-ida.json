@@ -1,0 +1,123 @@
+{
+  "description": "Vectors of the other way of xaka-recovery.html, the sheets it makes. Fixed inputs instead of random ones; evaluation_i[k] = block[k] ^ c1[k]*i ^ c2[k]*i^2 ^ ... in GF(2^8) with 0x11B (^ is XOR), i = 1..m. They do not come from a card: their anchor is that this same code remakes, byte for byte, the two sets of xaka-shamir-recovery/example, which do come from one.",
+  "checked_against_the_card": [
+    "demo-shares.txt: the card's 3 shares, remade byte for byte (330 bytes); the stretched password, the block, the MAC, the private key and the address, equal",
+    "demo-shares-hd.txt: the card's 3 shares, remade byte for byte (330 bytes); the stretched password, the block, the MAC, the xprv, the xpub and the first address, equal"
+  ],
+  "vectors": [
+    {
+      "name": "sol-wif-2of3",
+      "inputs": {
+        "wif": "L5dpYkn9wZsJK7tkRnMvbQe1x9CnziRUfGeiTvxzRAgTumNGoX6q",
+        "y_of_the_key": "odd",
+        "bc1q_of_the_wif (03 || x)": "bc1q7cjcjvcnrp046ndckkfc76ge2yh9u32mp4hg4u",
+        "bc1q_on_the_card (02 || x, it keeps n - d)": "bc1q82f2snvkty9rr30xsezzy2vr4av4cy3gpvxwnm",
+        "version": 1,
+        "n": 2,
+        "m": 3,
+        "d": "fb1a24e977c82202fccbace48af083910fe3082066493f3208f2afa925c9ee33",
+        "flags": "00",
+        "tail_32": "0000000000000000000000000000000000000000000000000000000000000000",
+        "address": "bc1pxar99p3k3pv9pjmeudy47ck8usyz2pm54qacp7h5rc5m058gepws0jyqyn",
+        "password": "ABCD EFGH IJKL MNOP QRST",
+        "argon2id": "100304",
+        "salt_16": "e50a242a0cb98314e0a8ee71d702fdea",
+        "set_id_4": "d3d859a8",
+        "coefficients_97": {
+          "x^1": "7b2ffb1ae3828bd1fa234709756c0cc8aa9403c2a674f8672b083affefe60237b92e5c977b3918272826aae9da574273be0bc7d4777b83fdcf2306f339d68c4d19ea164d2f9dd3be7362803f961f97bbb2b9744f2eb82b9a4eaadff3fe0b55443a"
+        }
+      },
+      "intermediates": {
+        "argon2id_salt = SHA256('XAKA-shamir-v1' || address)": "84ec2a73cc3f44c2056cd31e34b3edfe1b1c401d72f299c593a281c818b9dfc8",
+        "stretched_password_32": "9c61d136ecbccebb18fcb2ab7c8fb33d8e7b72112dfa51db50bbac5586a53c04",
+        "nonce_16 = SHA256(0x33 || salt || stretched)[0..16]": "5bca11edfc9a39857125d1f89ab15e12",
+        "k_enc_16 = SHA256(0x31 || salt || stretched)[0..16]": "8485753aa30d4f3f2092920e7662606e",
+        "k_mac_32 = SHA256(0x32 || salt || stretched)": "d74af0e976aa8f803b2dcf7a74e4f0645cf8dd0dd36c3d2e22e893f2de0fd53e",
+        "plaintext_65 = d || flags || tail": "fb1a24e977c82202fccbace48af083910fe3082066493f3208f2afa925c9ee33000000000000000000000000000000000000000000000000000000000000000000",
+        "ciphertext_65": "0ae99853a7612b08044923515601a5b5bd75d364ab192c368e779f5ed3b0e6ffe6054ee8de40eb8d3a82992bd864936d8311508d9d87c07d2920922ba7ec043884",
+        "mac_16": "8687be28b5749bdcff05f89946daf0ed",
+        "block_97 = salt || ciphertext || mac": "e50a242a0cb98314e0a8ee71d702fdea0ae99853a7612b08044923515601a5b5bd75d364ab192c368e779f5ed3b0e6ffe6054ee8de40eb8d3a82992bd864936d8311508d9d87c07d2920922ba7ec0438848687be28b5749bdcff05f89946daf0ed"
+      },
+      "shares": [
+        {
+          "index": 1,
+          "hex_110": "010203d3d859a8019e25df30ef3b08c51a8ba978a26ef122a07d9b910115d36f2f4119aeb9e7a782045b8ff3d0203411a65135b709e7a48c580e893ca93b6870f5a19fd8e1b21f209afb46c0b21a13c35a42121431f39383363ff3f1060d5f019255da0b674d8fb4d7100304d483",
+          "base32_176": "AEBAHU6YLGUADHRF34YO6OYIYUNIXKLYUJXPCIVAPWNZCAIV2NXS6QIZV246PJ4CARNY746QEA2BDJSRGW3QTZ5ERRMA5CJ4VE5WQ4HVUGP5RYNSD4QJV62GYCZBUE6DLJBBEFBR6OJYGNR76PYQMDK7AGJFLWQLM5GY7NGXCABQJVED"
+        },
+        {
+          "index": 2,
+          "hex_110": "010203d3d859a8021354c91ed1a68ead0fee60633ddae56145da9eccf089c0c6525957b493d6a1dbd4296b515d6b1c78de3bd0977c1e62198113db5b30b6f66cbfc495d6aad390f7b1de7c17c3a67d1acfe4895590d23155fbef6f2074de22b440b0a0057e507078991003049dc7",
+          "base32_176": "AEBAHU6YLGUAEE2UZEPNDJUOVUH64YDDHXNOKYKF3KPMZ4EJYDDFEWKXWSJ5NIO32QUWWUK5NMOHRXR32CLXYHTCDGARHW23GC3PM3F7YSK5NKWTSD33DXT4C7B2M7I2Z7SISVMQ2IYVL67PN4QHJXRCWRALBIAFPZIHA6EZCABQJHOH"
+        },
+        {
+          "index": 3,
+          "hex_110": "010203d3d859a803687b32043224057cf5cd276a48b6e9a9ef4e9d0e56fd38a179516d4b7c30a3ec6d0737c62652045ff61d7a7ea649206a3f181c8f47cd759170e7932593051cbaa8346a5aec3baea4bc86096a06cda6ee49561b6f5a66092e0e1a7ff6805b253ca310030483be",
+          "base32_176": "AEBAHU6YLGUAG2D3GICDEJAFPT242J3KJC3OTKPPJ2OQ4VX5HCQXSULNJN6DBI7MNUDTPRRGKICF75Q5PJ7KMSJANI7RQHEPI7GXLELQ46JSLEYFDS5KQNDKLLWDXLVEXSDAS2QGZWTO4SKWDNXVUZQJFYHBU77WQBNSKPFDCABQJA56"
+        }
+      ]
+    },
+    {
+      "name": "luna-phrase-3of5",
+      "inputs": {
+        "phrase": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": "",
+        "path": "m/86'/0'/0'",
+        "xprv (parent fingerprint zero)": "xprv9xfR9CxUydbGocvkWwWAB5p1zMA2ko7WVxEdsTPCFDgMkdaVzQVbUufscqojrdxChREF7NYFnTLtwBkrCfBi7NA39ww5RdqPcGcXP6KSP8k",
+        "xpub (parent fingerprint zero)": "xpub6BemYiVNp19a271Dcy3AYDkkYNzXAFqMsBAEfqnooZDLdRueXwor2hzMU8BZr3B6uY1q67dtcMCaz2pPUYFvmGLaybZkCuwpR5e9Gi2uUdg",
+        "version": 2,
+        "n": 3,
+        "m": 5,
+        "d": "9043214d33a3c162a9a825d26b2a1c381455a72306ed17857f55ea65b7dd20da",
+        "flags": "0a",
+        "tail_32": "c61a8f27e98182314d2444da3e600eb5836ec8ad183c86c311f95df8082b18aa",
+        "address": "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr",
+        "password": "UVWX YZAB CDEF GHIJ KLMN",
+        "argon2id": "100304",
+        "salt_16": "3d6710c0daea37bac5f9d69dbba1fef8",
+        "set_id_4": "bbd08009",
+        "coefficients_97": {
+          "x^1": "7921cf1872665d6a03a25dec7089ed1eedd8a64128bdd2cadc59461852105dc27615ed791f0ab947aa0d7937f388b269fcc706703e7c732c8e597220cf6088040befea47a4c12a06067096c7b25bf2b0f2731830493e2580adca4262bfabee6aa3",
+          "x^2": "e9fb34b69f3377a6e96f8eb02d76d9da5b846b3637ccb3a549f05376c9a8540ff812e56f1ac9a05c40e6c0f497cf93710c93158f8b19f25c4905731ee50e505b903cae8447b132f7675a6fd39772784611ce57e6b287946a97cae24c89cfbb948a"
+        }
+      },
+      "intermediates": {
+        "argon2id_salt = SHA256('XAKA-shamir-v1' || address)": "73a0d9af8cb55671639958bbdaed50c131c77ee1295d7b44ff3938794f6d601b",
+        "stretched_password_32": "c3bdb37d85ee2b59512bdaf5ec0baf03c2e5db7eccd2704afbe26df60816f438",
+        "nonce_16 = SHA256(0x33 || salt || stretched)[0..16]": "0cd2f551de7f4d584cafeb291a7b6bc3",
+        "k_enc_16 = SHA256(0x31 || salt || stretched)[0..16]": "55738f73d2efd548c10e4546d6f5cb50",
+        "k_mac_32 = SHA256(0x32 || salt || stretched)": "ae39230a66ed7b803fed107209e64547c110f32543f69909212effba03fa3fed",
+        "plaintext_65 = d || flags || tail": "9043214d33a3c162a9a825d26b2a1c381455a72306ed17857f55ea65b7dd20da0ac61a8f27e98182314d2444da3e600eb5836ec8ad183c86c311f95df8082b18aa",
+        "ciphertext_65": "aa013f7d6a5cf5c3aaca80b429c860096f1d02e0ee2dc01aeca2754f43098b6237d8d15916b5acedbe87f25169eef807214f4bbd0372835a452c6f3a41a2ded5ca",
+        "mac_16": "0884238d5291724251aae5813b4c158b",
+        "block_97 = salt || ciphertext || mac": "3d6710c0daea37bac5f9d69dbba1fef8aa013f7d6a5cf5c3aaca80b429c860096f1d02e0ee2dc01aeca2754f43098b6237d8d15916b5acedbe87f25169eef807214f4bbd0372835a452c6f3a41a2ded5ca0884238d5291724251aae5813b4c158b"
+      },
+      "shares": [
+        {
+          "index": 1,
+          "hex_110": "020305bbd0800901adbdeb6e37bf1d762f3405c1e65eca3c1c5df20a752d94ac3f6395dab27069c4e11a0af6ebeed9010649cc8c274eaa7ac78cc2a6a3d02d9d79dbf36f43802058ba9c0f7ee0029bab2406962e648b542329b5cbf576eb209878510acbb75f19eba21003040527",
+          "base32_176": "AIBQLO6QQAEQDLN55NXDPPY5OYXTIBOB4ZPMUPA4LXZAU5JNSSWD6Y4V3KZHA2OE4ENAV5XL53MQCBSJZSGCOTVKPLDYZQVGUPIC3HLZ3PZW6Q4AEBMLVHAPP3QAFG5LEQDJMLTERNKCGKNVZP2XN2ZATB4FCCWLW5PRT25CCABQIBJH"
+        },
+        {
+          "index": 2,
+          "hex_110": "020305bbd080090246e4451e74ea4ac04a0162a8ef6b76811c8cdf27e620b0ee36955b47847e91aa4e7f7ab5b8301fffb80daadcd4138e6fe43789b37029afde8621c1695516a878417a0a1557191fa7cebfffce54c7daad71fbf3f6e104bdda69db8b0af66751a7c8100304447f",
+          "base32_176": "AIBQLO6QQAEQERXEIUPHJ2SKYBFACYVI55VXNAI4RTPSPZRAWDXDNFK3I6CH5ENKJZ7XVNNYGAP77OANVLONIE4ON7SDPCNTOAU27XUGEHAWSVIWVB4EC6QKCVLRSH5HZ2777TSUY7NK24P36P3OCBF53JU5XCYK6ZTVDJ6ICABQIRD7"
+        },
+        {
+          "index": 3,
+          "hex_110": "020305bbd0800903d63ebeb099bf600ca0ccb1f4b2944245aad01250f951d181a33c4e291fc69867c07872a3bdf306e452e6131fb054af7714639a4cc54c2eae417dc0577f787027daa94ed6b4690756af9506da71ee505b9246bc201abd0c3053db2b24c0030459e1100304b05f",
+          "base32_176": "AIBQLO6QQAEQHVR6X2YJTP3ABSQMZMPUWKKEERNK2AJFB6KR2GA2GPCOFEP4NGDHYB4HFI556MDOIUXGCMP3AVFPO4KGHGSMYVGC5LSBPXAFO73YOAT5VKKO222GSB2WV6KQNWTR5ZIFXESGXQQBVPIMGBJ5WKZEYABQIWPBCABQJMC7"
+        },
+        {
+          "index": 4,
+          "hex_110": "020305bbd0800904d0ca6c353a746987dbed81f58692588ff4d47b2f97ea55780b2cc4f55ee638dcb57249b52921fcaa1e743e4a115b868c2a1a82aa86d5c2ea4ca8502aaa9599d0ce33c022b9be26ab7720ab940cb4fa2f248be301670286be73401bda03e59c25491003044b55",
+          "base32_176": "AIBQLO6QQAEQJUGKNQ2TU5DJQ7N63APVQ2JFRD7U2R5S7F7KKV4AWLGE6VPOMOG4WVZETNJJEH6KUHTUHZFBCW4GRQVBVAVKQ3K4F2SMVBICVKUVTHIM4M6AEK434JVLO4QKXFAMWT5C6JEL4MAWOAUGXZZUAG62APSZYJKJCABQIS2V"
+        },
+        {
+          "index": 5,
+          "hex_110": "020305bbd08009054010979bd721434b312052a9db6d6c4b4288b658889b34179e85d19bc55e31113b7541a32ce2e5b1f49f8789751ca794da4e915533b0439a8bf4511480fb418f55e084e15ace3e5a160a5280299d70d9c736acd79cbb37544940bbf43581c9db60100304bf75",
+          "base32_176": "AIBQLO6QQAEQKQAQS6N5OIKDJMYSAUVJ3NWWYS2CRC3FRCE3GQLZ5BORTPCV4MIRHN2UDIZM4LS3D5E7Q6EXKHFHSTNE5EKVGOYEHGUL6RIRJAH3IGHVLYEE4FNM4PS2CYFFFABJTVYNTRZWVTLZZOZXKREUBO7UGWA4TW3ACABQJP3V"
+        }
+      ]
+    }
+  ]
+}
